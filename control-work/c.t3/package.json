@@ -1,0 +1,15 @@
+{
+  "name": "c.t3",
+  "version": "1.0.0",
+  "description": "Практическая работа в папке c.t3 (Sequelize ORM)",
+  "main": "queries.js",
+  "scripts": {
+    "seed": "node seed.js",
+    "start": "node queries.js",
+    "dev": "node seed.js && node queries.js"
+  },
+  "dependencies": {
+    "sequelize": "^6.37.3",
+    "sqlite3": "^5.1.7"
+  }
+}
