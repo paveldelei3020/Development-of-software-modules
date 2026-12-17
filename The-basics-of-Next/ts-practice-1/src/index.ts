@@ -1,29 +1,23 @@
-// === Задание 2.1. Переменные базовых типов с явной аннотацией ===
-let courseTitle: string = "Основы TypeScript";
-let moduleCount: number = 6;
-let isCompleted: boolean = false;
-let mentorComment: null = null;
-let finalGrade: undefined = undefined;
+import {
+  createBook,
+  markAsRead,
+  getBookInfo,
+  countReadBooks,
+} from "./library.js";
 
-console.log(courseTitle, moduleCount, isCompleted, mentorComment, finalGrade);
+const studentName: string = "Анна";
+const studentAge: number = 20;
+const isEnrolled: boolean = true;
+const middleName: null = null;
+const hobby: undefined = undefined;
 
-// === Задание 2.2. Неявная типизация (вывод типов компилятором) ===
-let language = "TypeScript";   // выведенный тип: string
-let releaseYear = 2012;        // выведенный тип: number
-let isTyped = true;            // выведенный тип: boolean
+const city = "Москва"; 
+const population = 12_000_000;
+const isCapital = true; 
 
-console.log(language, releaseYear, isTyped);
-// === Задание 2.3. Исправленные переменные ===
-let bookTitle: string = "Книга";
-bookTitle = "Чистый код";
-let pageCount: number = 300;
-pageCount = 464;
-let isBookRead: boolean = false;
-isBookRead = true;
+let userName: string | null = null;
+userName = studentName;
 
-// === Часть 3. Типизированные функции ===
-
-// Задание 3.1. Объявление функций с явной типизацией
 function formatPrice(value: number): string {
   return (
     value.toLocaleString("ru-RU", {
@@ -52,17 +46,27 @@ function describeUser(name: string, age?: number): string {
   return name;
 }
 
-// Задание 3.2. Корректные вызовы
-console.log(formatPrice(2590.5));        // 2 590,50 ₽
-console.log(clamp(42, 0, 20));           // 20
-logMessage("Система запущена");          // Система запущена
-console.log(repeat("TS-"));              // TS-TS-
-console.log(repeat("Ok ", 3));           // Ok Ok Ok 
-console.log(describeUser("Алексей"));    // Алексей
-console.log(describeUser("Мария", 21));  // Мария, возраст: 21
+logMessage(`Студент: ${studentName}, возраст: ${studentAge}, в вузе: ${isEnrolled}`);
+logMessage(`Пустые значения: ${String(middleName)}, ${String(hobby)}, ${userName}`);
+logMessage(`Город: ${city}, население: ${population}, столица: ${isCapital}`);
+console.log(formatPrice(1234.5));
+console.log(clamp(15, 0, 10));
+logMessage("Привет");
+console.log(repeat("abc"));
+console.log(describeUser("Иван"));
+console.log(describeUser("Иван", 25));
 
-formatPrice("100");
-clamp(5, 0);
-logMessage(123);
-repeat("abc", "два");
-describeUser("Иван", "двадцать");
+
+const books = [
+  createBook("1984", "Джордж Оруэлл", 1949),
+  createBook("Мастер и Маргарита", "Михаил Булгаков", 1967),
+  createBook("Преступление и наказание", "Фёдор Достоевский", 1866),
+];
+
+if (books[0] && books[2]) {
+  books[0] = markAsRead(books[0]);
+  books[2] = markAsRead(books[2]);
+}
+
+books.forEach((book) => console.log(getBookInfo(book)));
+console.log(`Прочитано книг: ${countReadBooks(books)}`);
